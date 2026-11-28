@@ -40,7 +40,7 @@ th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white
 </main>
 <script>
 const $=id=>document.getElementById(id),API='https://fapi.binance.com',TF=['15m','1h','4h','1d','1w'];
-const defs=Array.from({length:4},(_,i)=>({i,type:'',tf:'4h',ema:'50',side:'above',kd:'',levelOp:'below',level:'20'}));
+const defs=Array.from({length:4},(_,i)=>({i,type:'',tf:'4h',ema:'50',side:'above',kd:'',levelOp:'below',level:''}));
 function field(label,html){return '<div class="field"><label>'+label+'</label>'+html+'</div>'}
 function draw(){
  $('filters').innerHTML=defs.map(d=>{
@@ -119,5 +119,5 @@ async function scan(){
  finally{btn.disabled=false}
 }
 $('scan').addEventListener('click',scan);
-$('clear').addEventListener('click',()=>{defs.forEach(d=>Object.assign(d,{type:'',tf:'4h',ema:'50',side:'above',kd:'',levelOp:'below',level:'20'}));draw();$('status').textContent='Filtreler temizlendi.';$('results').innerHTML='<tr><td colspan="3" style="text-align:center;color:#9aabc0;padding:25px">Henüz tarama yapılmadı.</td></tr>';$('scanned').textContent='0';$('found').textContent='0';$('time').textContent='—';$('bar').style.width='0%'});
+$('clear').addEventListener('click',()=>{defs.forEach(d=>Object.assign(d,{type:'',tf:'4h',ema:'50',side:'above',kd:'',levelOp:'below',level:''}));draw();$('status').textContent='Filtreler temizlendi.';$('results').innerHTML='<tr><td colspan="3" style="text-align:center;color:#9aabc0;padding:25px">Henüz tarama yapılmadı.</td></tr>';$('scanned').textContent='0';$('found').textContent='0';$('time').textContent='—';$('bar').style.width='0%'});
 </script></body></html>
